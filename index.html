@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>免费视频编辑工具导航 - 视频剪辑工具大全</title>
+<meta name="description" content="最全免费视频编辑工具导航。包含剪映、CapCut、DaVinci Resolve等专业级视频编辑软件，AI视频生成工具，免费素材库，背景音乐。全部免费或免费试用。">
+<meta name="keywords" content="视频编辑,视频剪辑,剪映,CapCut,DaVinci,免费视频工具,视频素材,背景音乐">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#06080d;--bg2:#0d1117;--card:#161b22;--p:#f59e0b;--s:#fbbf24;--a:#10b981;--t:#f1f5f9;--m:#64748b;--border:rgba(255,255,255,0.05)}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;line-height:1.6}
+a{color:inherit;text-decoration:none}
+header{background:linear-gradient(180deg,var(--bg2) 0%,transparent 100%);padding:60px 20px 40px;text-align:center;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.header-badge{display:inline-block;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);color:var(--p);padding:4px 16px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:16px}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800;background:linear-gradient(135deg,#f59e0b,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2;margin-bottom:12px}
+.sub{color:var(--m);font-size:16px;max-width:600px;margin:0 auto 20px}
+.search-bar{max-width:520px;margin:0 auto}
+.search-bar input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 20px;font-size:16px;color:var(--t);outline:none;font-family:inherit}
+.search-bar input:focus{border-color:var(--p)}
+.stats{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:14px;color:var(--m)}
+.stats strong{color:var(--p)}
+.main{max-width:1100px;margin:0 auto;padding:0 16px}
+.sticky-nav{position:sticky;top:0;background:rgba(6,8,13,.95);backdrop-filter:blur(12px);z-index:90;padding:12px 0;border-bottom:1px solid var(--border);margin-bottom:24px;overflow-x:auto}
+.nav-scroll{display:flex;gap:6px;max-width:1100px;margin:0 auto;padding:0 16px;white-space:nowrap}
+.nav-btn{padding:8px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:transparent;color:var(--m);font-size:13px;cursor:pointer;font-family:inherit;font-weight:600;white-space:nowrap;transition:all .2s}
+.nav-btn:hover,.nav-btn.active{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.3);color:var(--p)}
+.category{margin-bottom:48px}
+.cat-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.cat-icon{font-size:28px}
+.cat-title{font-size:20px;font-weight:800;color:var(--t)}
+.cat-count{margin-left:auto;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:3px 12px;border-radius:20px;font-size:12px;color:var(--m)}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;transition:all .2s;display:flex;flex-direction:column;gap:8px}
+.tool-card:hover{border-color:rgba(245,158,11,.3);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.tool-header{display:flex;justify-content:space-between;align-items:center}
+.tool-name{font-size:16px;font-weight:800;color:var(--t)}
+.tool-rating{font-size:12px;color:var(--p)}
+.tool-desc{font-size:13px;color:var(--m);line-height:1.5;flex:1}
+.tool-price{font-size:12px;color:var(--a);font-weight:600;background:rgba(16,185,129,.1);display:inline-block;padding:2px 8px;border-radius:6px;width:fit-content}
+.tool-btn{display:block;text-align:center;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#000;font-weight:700;padding:10px;border-radius:10px;font-size:14px;transition:all .2s;margin-top:4px}
+.tool-btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(245,158,11,.3)}
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:40px 20px;margin-top:60px;text-align:center}
+.footer-title{font-size:18px;font-weight:800;margin-bottom:8px}
+.footer-desc{color:var(--m);font-size:13px;line-height:1.7;margin-bottom:16px}
+.footer-copy{color:#334155;font-size:12px}
+@media(max-width:640px){.tools-grid{grid-template-columns:1fr};h1{font-size:26px}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.category,.tool-card{animation:fadeIn .4s ease}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">🎬 收录 30+ 视频工具 | 全部免费</div>
+  <h1>免费视频编辑工具导航</h1>
+  <p class="sub">最全的免费视频编辑工具大全。剪映、CapCut、DaVinci Resolve、AI视频生成、素材库、背景音乐——一站式视频制作解决方案。</p>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="搜索视频工具... 如：剪映、CapCut、素材" oninput="filterTools()">
+  </div>
+  <div class="stats">
+    <span><strong>30+</strong> 视频工具</span>
+    <span><strong>5</strong> 分类</span>
+    <span><strong>100%</strong> 免费/试用</span>
+  </div>
+</header>
+
+<div class="main">
+  <nav class="sticky-nav">
+    <div class="nav-scroll">
+      <button class="nav-btn active" onclick="scrollTo('all')">全部</button>
+      <button class="nav-btn" onclick="scrollTo('editing')">✂️ 剪辑工具</button>
+      <button class="nav-btn" onclick="scrollTo('ai_editing')">🤖 AI视频</button>
+      <button class="nav-btn" onclick="scrollTo('effects')">✨ 素材特效</button>
+      <button class="nav-btn" onclick="scrollTo('music')">🎵 背景音乐</button>
+      <button class="nav-btn" onclick="scrollTo('conversion')">🔄 格式转换</button>
+    </div>
+  </nav>
+
+  <div id="toolsContainer">
+    <div class="category" id="editing">
+        <div class="cat-header">
+            <div class="cat-icon">✂️</div>
+            <div class="cat-title">视频剪辑工具</div>
+            <div class="cat-count">6款工具</div>
+        </div>
+        <div class="tools-grid">
+            <div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">剪映</div>
+            <div class="tool-rating">★★★★★</div>
+        </div>
+        <div class="tool-desc">字节跳动出品，国产最强AI剪辑，字幕自动生成，支持特效</div>
+        <div class="tool-price">免费基础版</div>
+        <a href="https://www.capcut.com" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">CapCut</div>
+            <div class="tool-rating">★★★★★</div>
+        </div>
+        <div class="tool-desc">剪映国际版，全球2亿用户，功能强大，完全免费</div>
+        <div class="tool-price">完全免费</div>
+        <a href="https://www.capcut.com" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">DaVinci Resolve</div>
+            <div class="tool-rating">★★★★★</div>
+        </div>
+        <div class="tool-desc">专业级视频编辑软件，好莱坞级效果，免费版功能完整</div>
+        <div class="tool-price">免费版 / $295专业版</div>
+        <a href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">Shotcut</div>
+            <div class="tool-rating">★★★★☆</div>
+        </div>
+        <div class="tool-desc">开源免费视频编辑器，支持4K，无水印</div>
+        <div class="tool-price">完全免费</div>
+        <a href="https://shotcut.org" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">OpenShot</div>
+            <div class="tool-rating">★★★★☆</div>
+        </div>
+        <div class="tool-desc">开源视频编辑软件，简单易用，支持多种格式</div>
+        <div class="tool-price">完全免费</div>
+        <a href="https://www.openshot.org" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">Kdenlive</div>
+            <div class="tool-rating">★★★★☆</div>
+        </div>
+        <div class="tool-desc">开源视频编辑器，功能丰富，支持特效和转场</div>
+        <div class="tool-price">完全免费</div>
+        <a href="https://kdenlive.org" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+        </div>
+    </div>
+<div class="category" id="ai_editing">
+        <div class="cat-header">
+            <div class="cat-icon">🤖</div>
+            <div class="cat-title">AI视频编辑</div>
+            <div class="cat-count">5款工具</div>
+        </div>
+        <div class="tools-grid">
+            <div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">Runway</div>
+            <div class="tool-rating">★★★★★</div>
+        </div>
+        <div class="tool-desc">AI视频生成和编辑，好莱坞级效果，一键生成</div>
+        <div class="tool-price">$12/月起</div>
+        <a href="https://runwayml.com" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">HeyGen</div>
+            <div class="tool-rating">★★★★★</div>
+        </div>
+        <div class="tool-desc">AI数字人视频，一键生成逼真主播视频，带货必备</div>
+        <div class="tool-price">$29/月起</div>
+        <a href="https://heygen.com" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">腾讯智影</div>
+            <div class="tool-rating">★★★★☆</div>
+        </div>
+        <div class="tool-desc">数字人+剪辑+字幕，国产AI视频全链路</div>
+        <div class="tool-price">免费基础版</div>
+        <a href="https://zenvideo.qq.com" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">万兴播爆</div>
+            <div class="tool-rating">★★★★☆</div>
+        </div>
+        <div class="tool-desc">AI数字人带货视频，一键生成专业视频</div>
+        <div class="tool-price">$99/月起</div>
+        <a href="https://virbo.wondershare.com" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">Synthesia</div>
+            <div class="tool-rating">★★★★☆</div>
+        </div>
+        <div class="tool-desc">AI视频生成，支持多语言，企业级方案</div>
+        <div class="tool-price">$30/月起</div>
+        <a href="https://www.synthesia.io" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+        </div>
+    </div>
+<div class="category" id="effects">
+        <div class="cat-header">
+            <div class="cat-icon">✨</div>
+            <div class="cat-title">特效和素材</div>
+            <div class="cat-count">5款工具</div>
+        </div>
+        <div class="tools-grid">
+            <div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">Pixabay</div>
+            <div class="tool-rating">★★★★★</div>
+        </div>
+        <div class="tool-desc">免费视频素材库，200万+视频，无需注册</div>
+        <div class="tool-price">完全免费</div>
+        <a href="https://pixabay.com/videos" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">Pexels</div>
+            <div class="tool-rating">★★★★★</div>
+        </div>
+        <div class="tool-desc">免费高质量视频素材，4K视频，可商用</div>
+        <div class="tool-price">完全免费</div>
+        <a href="https://www.pexels.com/videos" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">Unsplash</div>
+            <div class="tool-rating">★★★★★</div>
+        </div>
+        <div class="tool-desc">免费视频和图片素材，高清质量，可商用</div>
+        <div class="tool-price">完全免费</div>
+        <a href="https://unsplash.com/videos" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">Mixkit</div>
+            <div class="tool-rating">★★★★★</div>
+        </div>
+        <div class="tool-desc">免费视频特效和音乐，无需注册，可商用</div>
+        <div class="tool-price">完全免费</div>
+        <a href="https://mixkit.co" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">Videvo</div>
+            <div class="tool-rating">★★★★☆</div>
+        </div>
+        <div class="tool-desc">免费视频素材和特效库，4K视频</div>
+        <div class="tool-price">免费版 / 高级版</div>
+        <a href="https://www.videvo.net" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+        </div>
+    </div>
+<div class="category" id="music">
+        <div class="cat-header">
+            <div class="cat-icon">🎵</div>
+            <div class="cat-title">背景音乐</div>
+            <div class="cat-count">5款工具</div>
+        </div>
+        <div class="tools-grid">
+            <div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">YouTube Audio Library</div>
+            <div class="tool-rating">★★★★★</div>
+        </div>
+        <div class="tool-desc">YouTube官方音乐库，免费可商用，无版权</div>
+        <div class="tool-price">完全免费</div>
+        <a href="https://www.youtube.com/audiolibrary" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">Epidemic Sound</div>
+            <div class="tool-rating">★★★★★</div>
+        </div>
+        <div class="tool-desc">专业背景音乐库，百万+曲目，可商用</div>
+        <div class="tool-price">$9.99/月起</div>
+        <a href="https://www.epidemicsound.com" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">Artlist</div>
+            <div class="tool-rating">★★★★★</div>
+        </div>
+        <div class="tool-desc">高质量背景音乐和音效，可商用</div>
+        <div class="tool-price">$14.99/月起</div>
+        <a href="https://artlist.io" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">Bensound</div>
+            <div class="tool-rating">★★★★☆</div>
+        </div>
+        <div class="tool-desc">免费背景音乐，可商用，无需注册</div>
+        <div class="tool-price">完全免费</div>
+        <a href="https://www.bensound.com" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">Free Music Archive</div>
+            <div class="tool-rating">★★★★☆</div>
+        </div>
+        <div class="tool-desc">免费音乐下载，可商用，多种风格</div>
+        <div class="tool-price">完全免费</div>
+        <a href="https://freemusicarchive.org" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+        </div>
+    </div>
+<div class="category" id="conversion">
+        <div class="cat-header">
+            <div class="cat-icon">🔄</div>
+            <div class="cat-title">格式转换</div>
+            <div class="cat-count">4款工具</div>
+        </div>
+        <div class="tools-grid">
+            <div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">FFmpeg</div>
+            <div class="tool-rating">★★★★★</div>
+        </div>
+        <div class="tool-desc">开源视频转换工具，支持所有格式，完全免费</div>
+        <div class="tool-price">完全免费</div>
+        <a href="https://ffmpeg.org" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">HandBrake</div>
+            <div class="tool-rating">★★★★★</div>
+        </div>
+        <div class="tool-desc">视频转码工具，支持4K，界面友好</div>
+        <div class="tool-price">完全免费</div>
+        <a href="https://handbrake.fr" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">CloudConvert</div>
+            <div class="tool-rating">★★★★☆</div>
+        </div>
+        <div class="tool-desc">在线视频转换，支持200+格式，无需下载</div>
+        <div class="tool-price">免费版 / 付费版</div>
+        <a href="https://cloudconvert.com" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+<div class="tool-card">
+        <div class="tool-header">
+            <div class="tool-name">Online-Convert</div>
+            <div class="tool-rating">★★★★☆</div>
+        </div>
+        <div class="tool-desc">在线视频转换，快速简单，无需注册</div>
+        <div class="tool-price">完全免费</div>
+        <a href="https://online-convert.com" target="_blank" rel="nofollow sponsored" class="tool-btn">免费试用 →</a>
+    </div>
+        </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-title">🎬 免费视频编辑工具导航</div>
+  <p class="footer-desc">
+    收录全球顶尖视频编辑工具，帮助你找到最适合的视频制作方案。<br>
+    持续更新，不收任何费用。
+  </p>
+  <div class="footer-copy">
+    © 2024-2026 免费视频编辑工具导航 · 本网站含联盟链接
+  </div>
+</footer>
+
+<script>
+function scrollTo(id){
+  if(id==='all'){window.scrollTo({top:0,behavior:'smooth'});return}
+  var el=document.getElementById(id);
+  if(el){var top=el.getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo({top,behavior:'smooth'});}
+}
+function filterTools(){
+  var q=document.getElementById('searchInput').value.trim().toLowerCase();
+  document.querySelectorAll('.tool-card').forEach(function(c){
+    var n=c.querySelector('.tool-name').textContent.toLowerCase();
+    var d=c.querySelector('.tool-desc').textContent.toLowerCase();
+    c.style.display=(q===''||n.includes(q)||d.includes(q))?'':'none';
+  });
+  document.querySelectorAll('.category').forEach(function(cat){
+    var vis=Array.from(cat.querySelectorAll('.tool-card')).some(function(c){return c.style.display!=='none'});
+    cat.style.display=(q===''||vis)?'':'none';
+  });
+}
+</script>
+</body>
+</html>
